@@ -69,7 +69,12 @@ const CodeReview = ({ setReviewResponse, setIsLoading }: CodeReviewProps) => {
     setReviewResponse(null);
 
     try {
-      const response = await fetch('http://localhost:4000/ai/get-response', {
+      // Use relative URL - works in both development and production
+      const apiUrl = import.meta.env.DEV
+        ? 'http://localhost:4000/ai/get-response'
+        : '/api/ai/get-response';
+
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -85,7 +90,7 @@ const CodeReview = ({ setReviewResponse, setIsLoading }: CodeReviewProps) => {
         setReviewResponse('Error: Failed to get review');
       }
     } catch (error) {
-      setReviewResponse('Error: Network error - please start backend on port 4000');
+      setReviewResponse('Error: Network error - please try again');
     } finally {
       setIsLoading(false);
     }
